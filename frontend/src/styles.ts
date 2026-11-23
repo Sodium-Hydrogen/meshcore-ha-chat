@@ -52,6 +52,26 @@ export const panelStyles = css`
     --warn-bg: var(--meshcore-warn-bg, rgba(255, 152, 0, 0.18));
     --bad-bg:  var(--meshcore-bad-bg,  rgba(244, 67, 54, 0.18));
     --info-bg: var(--meshcore-info-bg, rgba(33, 150, 243, 0.18));
+
+    --channels-color:     var(--meshcore-channels,     rgb(3, 169, 244));
+    --clients-color:      var(--meshcore-clients,      rgb(76, 175, 80));
+    --repeaters-color:    var(--meshcore-repeaters,    rgb(255, 152, 0));
+    --room-servers-color: var(--meshcore-room-servers, rgb(156, 39, 176));
+    --sensors-color:      var(--meshcore-sensors,      rgb(96, 125, 139));
+
+    /* ZSH theming
+    --code-font-family: font-family: 'Fira Code', 'JetBrains Mono', 'MesloLGS NF', 'Cascadia Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --zsh-bg: #1a1b26;
+    --zsh-green: #9ece6a;
+    --zsh-red: #f7768e;
+    --zsh-secondary: #565f89;
+    --zsh-primary: #c0caf5;
+    --zsh-accent: #7aa2f7;
+    --zsh-warn: #e0af68;
+    --zsh-line: #292e42;
+    --zsh-gutter: #3b4261;
+    --zsh-bg-dark: #16161e;
+    --zsh-bg-active: #24283b;
   }
 
   /* === Panel Layout === */
