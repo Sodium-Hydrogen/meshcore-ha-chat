@@ -7,6 +7,14 @@ import { ChatOrderController, CHAT_ORDER, type ChatOrder } from './chat-settings
 
 type ChatFilter = 'all' | 'unread' | 'dms' | 'channels';
 
+type NodeType = 'client' | 'repeater' | 'room_server' | 'sensor';
+const NODE_TYPE_MAP: Record<number, NodeType> = {
+  1: 'client',
+  2: 'repeater',
+  3: 'room_server',
+  4: 'sensor',
+};
+
 @customElement('meshcore-conversation-list')
 export class ConversationList extends LitElement {
   @property({ type: Array }) conversations: Array<Contact | Channel> = [];
@@ -104,9 +112,9 @@ export class ConversationList extends LitElement {
     }
 
     .filter-btn.active {
-      background: var(--primary-color, #03a9f4);
+      background: rgb(from var(--primary-color, #03a9f4) r g b / 0.15);
       border-color: var(--primary-color, #03a9f4);
-      color: #fff;
+      color: var(--primary-color, #03a9f4);
     }
 
     .conversation-list {
@@ -154,12 +162,14 @@ export class ConversationList extends LitElement {
       border-left: 3px solid var(--primary-color, #03a9f4);
     }
 
+    /* Default styling for channels */
     .conversation-avatar {
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      background: var(--primary-color, #03a9f4);
-      color: #fff;
+      background: rgb(from var(--primary-color, #03a9f4) r g b / 0.2);
+      border: 1px solid var(--primary-color, #03a9f4);
+      color: var(--primary-color, #03a9f4);;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -168,8 +178,25 @@ export class ConversationList extends LitElement {
       flex-shrink: 0;
     }
 
-    .conversation-avatar.channel {
-      background: var(--accent-color, #ff9800);
+    .conversation-avatar.client {
+      background: rgb(from var(--clients-color, #ff9800) r g b / 0.2);
+      border-color: var(--clients-color, #ff9800);
+      color: var(--clients-color, #ff9800);
+    }
+    .conversation-avatar.repeater {
+      background: rgb(from var(--repeaters-color, #ff9800) r g b / 0.2);
+      border-color: var(--repeaters-color, #ff9800);
+      color: var(--repeaters-color, #ff9800);
+    }
+    .conversation-avatar.room_server {
+      background: rgb(from var(--room-servers-color, #ff9800) r g b / 0.2);
+      border-color: var(--room-servers-color, #ff9800);
+      color: var(--room-servers-color, #ff9800);
+    }
+    .conversation-avatar.sensor {
+      background: rgb(from var(--sensors-color, #ff9800) r g b / 0.2);
+      border-color: var(--sensors-color, #ff9800);
+      color: var(--sensors-color, #ff9800);
     }
 
     .conversation-info {
@@ -362,6 +389,7 @@ export class ConversationList extends LitElement {
 
   private _renderConversation(conv: Contact | Channel, listIdx: number) {
     const isContact = 'pubkey_prefix' in conv;
+    const type = isContact ? NODE_TYPE_MAP[(conv as Contact).type] : 'channel';
     const id = isContact ? (conv as Contact).pubkey_prefix : String((conv as Channel).channel_idx);
     const name = isContact ? (conv as Contact).adv_name : (conv as Channel).name;
     const detail = isContact ? (conv as Contact).pubkey_prefix : `Channel ${(conv as Channel).channel_idx}`;
@@ -396,7 +424,7 @@ export class ConversationList extends LitElement {
         @click=${() => this.dispatchEvent(
           new CustomEvent('conversation-selected', { detail: { id, isContact } }),
         )}>
-        <div class="conversation-avatar ${isContact ? '' : 'channel'}">${avatar}</div>
+        <div class="conversation-avatar ${type}">${avatar}</div>
         <div class="conversation-info">
           <div class="conversation-name">${name}</div>
           <div class="conversation-detail">${detail}</div>

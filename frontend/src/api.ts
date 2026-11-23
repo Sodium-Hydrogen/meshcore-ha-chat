@@ -149,6 +149,28 @@ export async function sendDirectMessage(
 }
 
 /**
+ * Send a text command without a login. 
+ * The behavior is a lot like ``sendDirectMessage``.
+ * The lack of a login every command is how it differs from ``executeRemote``.
+ */
+export async function sendCommand(
+  hass: HomeAssistant,
+  pubkeyPrefix: string,
+  command: string,
+  entryId?: string,
+): Promise<void> {
+  try {
+    const data: Record<string, unknown> = {
+    command: `send_cmd ${pubkeyPrefix} ${JSON.stringify(command)}`,
+  };
+  if (entryId) data.entry_id = entryId;
+  await hass.callService('meshcore', 'execute_command', data);
+  } catch (error) {
+    throw new Error(`Failed to send message: ${String(error)}`);
+  }
+}
+
+/**
  * Get list of managed devices (repeaters and clients)
  */
 export async function getManagedDevices(
